@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth import get_user_model
+from django.urls import reverse
 # Create your models here
 #getting user model
 #User = get_user_model()
@@ -17,6 +18,13 @@ class Post (models.Model):
 
     def __str__(self):
         return self.title
+
+    def get_snippet(self):
+        return self.content[0:7]+"..."
+
+    def get_absolute__api_url(self):
+        return reverse("blog:api_v1:list-detail",kwargs={"pk":self.pk})
+        
 
 class Category (models.Model):
     name = models.CharField(max_length=150)

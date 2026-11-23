@@ -7,10 +7,16 @@ from ...models import Post,Category
 class serialaizerpost(serializers.ModelSerializer):
     #content = serializers.ReadOnlyField()
     #content = serializers.CharField(read_only =True )
+    snippet  = serializers.CharField(source ='get_snippet',read_only=True)
+    url = serializers.URLField(source = "get_absolute__api_url",read_only=True)
+    absolute_url = serializers.SerializerMethodField()
+    def get_absolute_url(self, obj):
+                request = self.context.get("request")
+                return request.build_absolute_uri(obj.pk)
     class Meta:
         model = Post
-        fields = ["id","title","content","author","status","category","image","pubished_date"]
-        read_only_fields = ["content"]
+        fields = ["id","title","content","snippet","author","status","url","absolute_url","category","image","pubished_date"]
+        #read_only_fields = ["content"]
 class serializerCategory(serializers.ModelSerializer):
     class Meta:
         model = Category
