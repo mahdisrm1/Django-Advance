@@ -10,6 +10,7 @@ class serialaizerpost(serializers.ModelSerializer):
     snippet  = serializers.CharField(source ='get_snippet',read_only=True)
     url = serializers.URLField(source = "get_absolute__api_url",read_only=True)
     absolute_url = serializers.SerializerMethodField()
+    category = serializers.SlugRelatedField( many=False,slug_field='name',queryset = Category.objects.all())
     def get_absolute_url(self, obj):
                 request = self.context.get("request")
                 return request.build_absolute_uri(obj.pk)
