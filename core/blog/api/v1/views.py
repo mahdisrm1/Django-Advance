@@ -1,5 +1,6 @@
 from rest_framework.decorators import api_view,permission_classes
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from .permissions import IsOwnerOrReadOnly
 from rest_framework.response import Response
 from rest_framework import status 
 from django.shortcuts import get_object_or_404
@@ -113,7 +114,7 @@ class apipost(RetrieveUpdateDestroyAPIView):
 
 
 class apilist(viewsets.ModelViewSet):
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAuthenticatedOrReadOnly,IsOwnerOrReadOnly]
     serializer_class = serialaizerpost
     queryset = Post.objects.filter(status=1)
     """
