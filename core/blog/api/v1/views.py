@@ -11,6 +11,8 @@ from rest_framework.decorators import action
 from rest_framework.generics import GenericAPIView ,ListCreateAPIView,RetrieveUpdateDestroyAPIView
 from rest_framework import mixins
 from rest_framework import viewsets
+from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.filters import SearchFilter,OrderingFilter
 data = {
     1:{
     "title":"blue"},
@@ -117,6 +119,10 @@ class apilist(viewsets.ModelViewSet):
     permission_classes = [IsAuthenticatedOrReadOnly,IsOwnerOrReadOnly]
     serializer_class = serialaizerpost
     queryset = Post.objects.filter(status=1)
+    filter_backends = [DjangoFilterBackend,SearchFilter,OrderingFilter]
+    filterset_fields = ['category', 'author','status']
+    search_fields = ['title', 'content']
+    ordering_fields = ['pubished_date']
     """
     A simple ViewSet for listing or retrieving users.
     """
